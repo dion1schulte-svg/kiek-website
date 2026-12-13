@@ -1,0 +1,138 @@
+/* Kiek – kiekapp.de. Farben und Schriften aus dem Kiek Design System. Schriften lokal (keine Google-Server). */
+@font-face{font-family:Onest;font-weight:400;font-display:swap;src:url(fonts/onest-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Onest;font-weight:600;font-display:swap;src:url(fonts/onest-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Onest;font-weight:800;font-display:swap;src:url(fonts/onest-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Unbounded;font-weight:500;font-display:swap;src:url(fonts/unbounded-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Unbounded;font-weight:600;font-display:swap;src:url(fonts/unbounded-latin-600-normal.woff2) format("woff2")}
+
+:root{
+  --bg:#0B0B0D;--surface:#17171B;--raised:#141417;--muted:#26262C;--line:#2A2A31;
+  --ink:#FFFFFF;--ink-soft:#C9C9D1;--ink-muted:#A0A0AA;
+  --sand:#E2D3BA;--espresso:#2B2118;--cream:#F4EEE3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--sand)}a:hover{color:var(--cream)}
+img{display:block;max-width:none}
+.wrap{max-width:1200px;margin:0 auto;padding-left:32px;padding-right:32px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{font-weight:800;margin:0}
+p{margin:0}
+
+/* Kopf */
+.top{position:relative;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px}
+.top nav{display:flex;flex-wrap:wrap;align-items:center;gap:28px;font-size:15px}
+.top nav a{color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 26px;border:0;border-radius:12px;background:var(--sand);color:var(--espresso);font-family:Unbounded,sans-serif;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--cream);color:var(--espresso)}
+.btn-sm{height:auto;padding:13px 20px;font-size:13px}
+.top nav a.btn{color:var(--espresso)}
+
+/* Logo-Auge zwinkert */
+@keyframes kWink{0%,88%,100%{transform:scaleY(1)}92%{transform:scaleY(.06)}96%{transform:scaleY(1)}}
+.k-eye{transform-box:fill-box;transform-origin:center;animation:kWink 5s ease-in-out infinite}
+
+/* Startbereich mit Zimmer-Streifen */
+.hero{position:relative;margin-top:-102px;min-height:820px;display:flex;align-items:flex-end;overflow:hidden}
+.strips{position:absolute;left:-320px;top:-40px;width:2400px;transform:rotate(-7deg);display:flex;flex-direction:column;gap:16px}
+.row{display:flex;gap:16px;width:max-content}
+.row img{height:190px;width:auto;border-radius:16px;filter:saturate(.55) brightness(.62) sepia(.28)}
+@keyframes kL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes kR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.row-a{animation:kL 80s linear infinite}.row-b{animation:kR 95s linear infinite}.row-c{animation:kL 110s linear infinite}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(11,11,13,.55) 0%,rgba(11,11,13,.2) 25%,rgba(11,11,13,.88) 58%,#0B0B0D 72%)}
+.hero-copy{position:relative;width:100%;padding-bottom:72px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.04;letter-spacing:-2px}
+.lead{max-width:620px;font-size:20px;line-height:30px;color:var(--ink-soft)}
+.small{font-size:14px;color:var(--ink-muted)}
+
+/* Warteliste */
+.waitlist{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:8px}
+.waitlist input[type=email]{width:300px;max-width:100%;height:54px;padding:0 18px;border-radius:12px;border:1px solid #3A3A42;background:var(--surface);color:var(--ink);font:16px Onest,sans-serif}
+.waitlist input[type=email]::placeholder{color:#8A8A94}
+.waitlist .hp{position:absolute;left:-9999px}
+.waitlist-msg{font-size:16px}
+.waitlist-msg:empty{display:none}
+.waitlist-msg.ok{color:var(--sand)}.waitlist-msg.err{color:#FFB4A8}
+.consent{max-width:520px;font-size:13px;line-height:19px;color:var(--ink-muted)}
+
+/* Abschnitte */
+section{scroll-margin-top:24px}
+.section-title{font-size:44px;letter-spacing:-1px;line-height:1.1}
+.how{padding-top:96px;padding-bottom:40px}
+.how .section-title{text-align:center;margin-bottom:40px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:var(--surface);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.card h3{font-size:24px}
+.card p{font-size:16px;line-height:25px;color:var(--ink-muted)}
+
+.real{padding-top:80px;padding-bottom:80px;display:flex;flex-wrap:wrap;align-items:center;gap:56px}
+.real-copy{flex:1 1 420px;display:flex;flex-direction:column;gap:20px}
+.real-copy>p{font-size:18px;line-height:28px;color:var(--ink-soft)}
+.note{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border-radius:16px;padding:20px}
+.note p{font-size:16px;line-height:25px;color:var(--ink-soft)}
+.note strong{color:var(--ink)}
+
+/* Handy mit App-Screen */
+.phone-wrap{flex:1 1 360px;display:flex;justify-content:center}
+.phone{position:relative;width:300px;height:620px;border-radius:44px;background:var(--surface);border:10px solid var(--muted);overflow:hidden;font-size:11px}
+.phone-pan{position:absolute;inset:0;overflow:hidden}
+.phone-pan img{height:100%;width:auto;animation:kPan 24s ease-in-out infinite}
+@keyframes kPan{0%,8%{transform:translateX(0)}46%,54%{transform:translateX(calc(-100% + 280px))}92%,100%{transform:translateX(0)}}
+.phone-shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.45),rgba(0,0,0,0) 24%,rgba(0,0,0,0) 52%,rgba(0,0,0,.8))}
+.p-who{position:absolute;left:14px;right:14px;top:22px;display:flex;align-items:center;gap:9px}
+.p-av{width:32px;height:32px;border-radius:50%;background:#7E9A6E;display:flex;align-items:center;justify-content:center;font-family:Unbounded,sans-serif;font-size:11px}
+.p-name{display:flex;flex-direction:column}.p-name b{font-size:13px;font-weight:600}.p-name span{color:rgba(255,255,255,.8)}
+.pill{background:rgba(255,255,255,.16);border-radius:999px;padding:6px 10px;font-family:Unbounded,sans-serif;font-size:10px}
+.pill-sand{background:var(--sand);color:var(--espresso)}
+.p-blur{position:absolute;left:14px;top:66px;display:flex;align-items:center;gap:6px;background:rgba(20,20,23,.6);border-radius:999px;padding:5px 10px}
+.p-acts{position:absolute;right:10px;bottom:150px;display:flex;flex-direction:column;gap:14px;align-items:center;font-weight:600}
+.p-acts span{display:flex;flex-direction:column;align-items:center;gap:2px}
+.p-bottom{position:absolute;left:14px;right:58px;bottom:22px;display:flex;flex-direction:column;gap:7px}
+.p-bottom .title{font-weight:800;font-size:17px}
+.p-chips{display:flex;gap:5px;flex-wrap:wrap}.p-chips .pill{font-size:9px;padding:5px 9px}
+.p-cm{align-self:flex-start;background:rgba(20,20,23,.5);border-radius:12px;padding:4px 9px}
+
+/* Beta-Kasten */
+.beta{padding-top:40px;padding-bottom:96px}
+.beta-box{background:var(--sand);color:var(--espresso);border-radius:28px;padding:64px 40px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.beta-box .lead{color:var(--espresso)}
+.beta-box .waitlist input[type=email]{background:#fff;color:var(--espresso);border-color:#C9B79A}
+.beta-box .btn{background:var(--espresso);color:var(--cream)}
+.beta-box .btn:hover{background:#3d3024}
+.beta-box .consent,.beta-box .small{color:#5c4c3c}
+.beta-box a{color:var(--espresso);font-weight:600}
+.beta-box .waitlist-msg.ok{color:var(--espresso);font-weight:600}.beta-box .waitlist-msg.err{color:#8a2a1a}
+
+/* Fuß */
+footer{border-top:1px solid var(--line)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:40px;font-size:14px;color:var(--ink-muted)}
+.foot nav{display:flex;flex-wrap:wrap;gap:20px}.foot a{color:var(--ink-muted)}
+
+/* Unterseiten (Rechtstexte) */
+.legal{max-width:760px;padding-top:24px;padding-bottom:96px}
+.legal h1{font-size:44px;letter-spacing:-1px;margin-bottom:8px}
+.legal h2{font-size:22px;margin:40px 0 10px}
+.legal h3{font-size:17px;margin:24px 0 8px}
+.legal p,.legal li{font-size:16px;line-height:26px;color:var(--ink-soft)}
+.legal p+p{margin-top:12px}
+.legal ul{padding-left:22px;margin:8px 0}
+.draft{background:var(--muted);border-radius:12px;padding:14px 18px;margin:20px 0 8px;font-size:14px;color:var(--sand)}
+.ph{background:rgba(226,211,186,.16);color:var(--sand);border-radius:4px;padding:0 4px}
+
+@media (max-width:640px){
+  .wrap{padding-left:20px;padding-right:20px}
+  .top nav{gap:16px}.top nav a:not(.btn){display:none}
+  .hero{min-height:700px}
+  .hero h1{font-size:38px;letter-spacing:-1px}
+  .lead{font-size:18px;line-height:27px}
+  .hero-copy{padding-bottom:48px}
+  .how{padding-top:56px}
+  .real{padding-top:56px;padding-bottom:56px;gap:40px}
+  .waitlist input[type=email]{width:100%}
+  .row img{height:130px}
+  .section-title{font-size:34px}
+  .beta-box{padding:48px 22px}
+}
+@media (prefers-reduced-motion:reduce){.k-eye,.row,.phone-pan img{animation:none}html{scroll-behavior:auto}}
