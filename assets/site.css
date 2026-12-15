@@ -136,3 +136,7 @@ footer{border-top:1px solid var(--line)}
   .beta-box{padding:48px 22px}
 }
 @media (prefers-reduced-motion:reduce){.k-eye,.row,.phone-pan img{animation:none}html{scroll-behavior:auto}}
+
+/* Lange deutsche Wörter in Überschriften am Handy */
+.legal h1,.legal h2{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+@media (max-width:600px){.legal h1{font-size:30px;letter-spacing:-.5px}.legal h2{font-size:20px}}
