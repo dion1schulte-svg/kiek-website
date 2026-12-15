@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0B0D">
+<title>Kiek Admin</title>
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand">
+    <svg role="img" aria-label="kiek" width="58" height="33" viewBox="30 -982 1847 1036"><path fill="#FFFFFF" d="M70 0V-700H196V-313H214L378 -496H542L313 -256L550 0H388L214 -197H196V0Z M594 0V-496H720V0Z M1046 14Q972 14 915.5 -17.5Q859 -49 827.5 -106.5Q796 -164 796 -242V-254Q796 -332 827.0 -389.5Q858 -447 914.0 -478.5Q970 -510 1044 -510Q1117 -510 1171.0 -477.5Q1225 -445 1255.0 -387.5Q1285 -330 1285 -254V-211H924Q926 -160 962.0 -128.0Q998 -96 1050 -96Q1103 -96 1128.0 -119.0Q1153 -142 1166 -170L1269 -116Q1255 -90 1228.5 -59.5Q1202 -29 1158.0 -7.5Q1114 14 1046 14ZM925 -305H1157Q1153 -348 1122.5 -374.0Q1092 -400 1043 -400Q992 -400 962.0 -374.0Q932 -348 925 -305Z M1357 0V-700H1483V-313H1501L1665 -496H1829L1600 -256L1837 0H1675L1501 -197H1483V0Z"/><circle cx="657" cy="-769" r="173" fill="#FFFFFF"/><circle cx="729" cy="-764" r="72" fill="#E2D3BA"/></svg>
+    <span class="tag">Admin</span>
+  </div>
+  <nav class="tabs" id="tabs" hidden>
+    <a href="#uebersicht" data-tab="uebersicht">Übersicht</a>
+    <a href="#meldungen" data-tab="meldungen">Meldungen <span class="badge" id="badge" hidden></span></a>
+    <a href="#protokoll" data-tab="protokoll">Protokoll</a>
+  </nav>
+  <button class="ghost" id="logout" hidden>Abmelden</button>
+</header>
+
+<main>
+  <!-- Login -->
+  <section class="center" id="view-login" hidden>
+    <div class="card login">
+      <h1>Anmelden</h1>
+      <form id="form-email">
+        <p class="soft">Mit der E-Mail-Adresse deines Kiek-Kontos. Du bekommst einen 6-stelligen Code.</p>
+        <label for="email">E-Mail</label>
+        <input id="email" type="email" autocomplete="email" required placeholder="du@beispiel.de">
+        <button class="btn" type="submit">Code schicken</button>
+      </form>
+      <form id="form-code" hidden>
+        <p class="soft">Code an <b id="sent-to"></b> geschickt.</p>
+        <label for="code">Code</label>
+        <input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="000000">
+        <button class="btn" type="submit">Anmelden</button>
+        <button class="link" type="button" id="back-email">Andere Adresse</button>
+      </form>
+      <p class="msg" id="login-msg" role="alert"></p>
+    </div>
+  </section>
+
+  <!-- Kein Zugriff -->
+  <section class="center" id="view-denied" hidden>
+    <div class="card login">
+      <h1>Kein Zugriff</h1>
+      <p class="soft">Dieses Konto ist kein Admin. Eintragen geht im Supabase SQL Editor (docs/moderation.md, Schritt 2).</p>
+      <button class="btn" id="denied-logout">Abmelden</button>
+    </div>
+  </section>
+
+  <!-- Übersicht -->
+  <section id="view-uebersicht" hidden>
+    <div class="head">
+      <h1>Übersicht</h1>
+      <div class="meta"><span id="stats-time"></span><button class="ghost sm" id="reload-stats">Aktualisieren</button></div>
+    </div>
+    <div class="tiles hero" id="hero"></div>
+    <h2>Letzte 30 Tage</h2>
+    <div class="grid charts" id="daily"></div>
+    <div class="grid two">
+      <div class="card"><h3>Trichter</h3><p class="hint">Wer kommt wie weit?</p><div id="funnel"></div></div>
+      <div class="card"><h3>Login-Arten</h3><p class="hint">Konten je Anmeldeweg</p><div id="providers"></div></div>
+    </div>
+    <div class="card"><h3>Rückkehr</h3><p class="hint">Anteil der Woche, der nach 1, 7 und 30 Tagen wieder aktiv war. „–“ = noch nicht so weit.</p><div class="scroll" id="retention"></div></div>
+    <div class="card"><h3>Top-Zimmer der Woche</h3><p class="hint">Likes + Kommentare + Merken der letzten 7 Tage</p><div id="top"></div></div>
+    <div class="grid two">
+      <div class="card"><h3>Speicher</h3><p class="hint">Bucket „rooms“, Free-Plan 1 GB</p><div id="storage"></div></div>
+      <div class="card"><h3>Gesamt</h3><div id="totals"></div></div>
+    </div>
+  </section>
+
+  <!-- Meldungen -->
+  <section id="view-meldungen" hidden>
+    <div class="head">
+      <h1>Meldungen</h1>
+      <div class="meta">
+        <div class="seg" id="report-filter">
+          <button data-s="open" class="on">Offen</button><button data-s="done">Erledigt</button><button data-s="dismissed">Verworfen</button><button data-s="all">Alle</button>
+        </div>
+        <button class="ghost sm" id="reload-reports">Aktualisieren</button>
+      </div>
+    </div>
+    <div id="reports"></div>
+  </section>
+
+  <!-- Protokoll -->
+  <section id="view-protokoll" hidden>
+    <div class="head"><h1>Protokoll</h1><div class="meta"><button class="ghost sm" id="reload-log">Aktualisieren</button></div></div>
+    <div class="card flush" id="log"></div>
+  </section>
+</main>
+
+<div class="tip" id="tip" role="status" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="vendor/supabase-2.120.1.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
